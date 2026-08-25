@@ -18,3 +18,29 @@ View your app in AI Studio: https://ai.studio/apps/drive/1IRzucAL4lJy8v7kOVupl0q
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Deploy to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to
+`main` (and on manual dispatch).
+
+One-time setup: in the repo, go to **Settings → Pages → Build and deployment**
+and set **Source** to **GitHub Actions**.
+
+The site is then served at https://kylesmcclain.github.io/ksmcc_cartoons/.
+
+The Vite `base` is set to `/ksmcc_cartoons/` to match the project-site URL. If
+you move the site to a custom domain or a `username.github.io` repo, build with
+`BASE_PATH=/`.
+
+Note: the Terminal's AI chat needs `GEMINI_API_KEY`, which is not wired into the
+Pages build — a key baked into a static bundle is public to anyone who views the
+page. On Pages that panel reports itself offline; everything else works. To make
+it live, put the calls behind a server-side proxy that holds the key.
+
+## Preview a production build locally
+
+```
+npm run build
+npm run preview
+```
