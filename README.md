@@ -22,9 +22,12 @@ View your app in AI Studio: https://ai.studio/apps/drive/1IRzucAL4lJy8v7kOVupl0q
 ## Deploy to GitHub Pages
 
 `.github/workflows/deploy-pages.yml` builds the site and publishes it on every
-push to `main` (and on manual dispatch). The workflow enables Pages itself
-(`configure-pages` with `enablement: true`), so no repo settings change is
-needed.
+push to `main` (and on manual dispatch).
+
+One-time setup: go to **Settings → Pages → Build and deployment** and set
+**Source** to **GitHub Actions**. This can't be automated — the workflow's
+`GITHUB_TOKEN` isn't allowed to create the Pages site, so until it's done the
+deploy job fails with `Resource not accessible by integration`.
 
 The site is served at https://kylesmcclain.github.io/ksmcc_cartoons/.
 
