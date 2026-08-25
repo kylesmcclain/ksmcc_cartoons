@@ -21,17 +21,16 @@ View your app in AI Studio: https://ai.studio/apps/drive/1IRzucAL4lJy8v7kOVupl0q
 
 ## Deploy to GitHub Pages
 
-`.github/workflows/deploy.yml` builds the site and publishes it on every push to
-`main` (and on manual dispatch).
+`.github/workflows/deploy-pages.yml` builds the site and publishes it on every
+push to `main` (and on manual dispatch). The workflow enables Pages itself
+(`configure-pages` with `enablement: true`), so no repo settings change is
+needed.
 
-One-time setup: in the repo, go to **Settings → Pages → Build and deployment**
-and set **Source** to **GitHub Actions**.
+The site is served at https://kylesmcclain.github.io/ksmcc_cartoons/.
 
-The site is then served at https://kylesmcclain.github.io/ksmcc_cartoons/.
-
-The Vite `base` is set to `/ksmcc_cartoons/` to match the project-site URL. If
-you move the site to a custom domain or a `username.github.io` repo, build with
-`BASE_PATH=/`.
+The Vite `base` is `/ksmcc_cartoons/` in production builds to match the
+project-site URL, and `/` in dev. Moving the site to a custom domain or a
+`username.github.io` repo means changing that value in `vite.config.ts`.
 
 Note: the Terminal's AI chat needs `GEMINI_API_KEY`, which is not wired into the
 Pages build — a key baked into a static bundle is public to anyone who views the
