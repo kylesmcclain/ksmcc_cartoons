@@ -33,10 +33,11 @@ jobs:
       - name: Build site
         run: npm run build
 
+      # Pages must already be enabled with Source = GitHub Actions (see README).
+      # `enablement: true` is not used: GITHUB_TOKEN cannot create the Pages
+      # site, so it fails with "Resource not accessible by integration".
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
